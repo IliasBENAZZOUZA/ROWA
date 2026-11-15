@@ -2,6 +2,7 @@
 package com.example.hydratrack
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -55,8 +56,9 @@ class MainActivity : AppCompatActivity(),
                 authViewModel.authState.collect { state ->
                     when (state) {
                         is AuthUiState.Success -> {
-                            // Session valide.
-                            // DashboardFragment sera ajouté dans une phase ultérieure.
+                            Toast.makeText(this@MainActivity, "Connecté avec succès (${state.name})", Toast.LENGTH_LONG).show()
+                            authViewModel.resetState()
+                            showLoginAsRoot()
                         }
 
                         is AuthUiState.Idle -> {
@@ -87,7 +89,9 @@ class MainActivity : AppCompatActivity(),
     // ---------- LoginFragment.Callbacks ----------
 
     override fun onLoginSuccess(result: AuthUiState.Success) {
-        // DashboardFragment sera ajouté dans une phase ultérieure.
+        Toast.makeText(this, "Connexion réussie ! Bienvenue ${result.name}", Toast.LENGTH_LONG).show()
+        authViewModel.resetState()
+        showLoginAsRoot()
     }
 
     override fun onSignUpClicked() {
