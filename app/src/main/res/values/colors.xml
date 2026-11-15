@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hydra_primary">#14B8C4</color>
+    <color name="hydra_secondary">#2F8FE0</color>
+    <color name="hydra_navy">#0B2A4A</color>
+    <color name="hydra_background_top">#DDF3FF</color>
+    <color name="hydra_background_bottom">#F8FCFF</color>
+    <color name="hydra_text_primary">#0B2A4A</color>
+    <color name="hydra_text_secondary">#5B7083</color>
+    <color name="hydra_text_hint">#8AA4B5</color>
+    <color name="hydra_input_background">#FFFFFF</color>
+    <color name="hydra_border">#CFE6F2</color>
+    <color name="hydra_icon">#2A7FA8</color>
+    <color name="hydra_white">#FFFFFF</color>
+    <color name="hydra_ripple">#33FFFFFF</color>
+</resources>
