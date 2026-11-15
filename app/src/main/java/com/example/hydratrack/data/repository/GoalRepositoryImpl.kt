@@ -4,8 +4,9 @@ import com.example.hydratrack.data.local.GoalDao
 import com.example.hydratrack.domain.model.GoalEntity
 import com.example.hydratrack.domain.repository.GoalRepository
 import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
-class GoalRepositoryImpl(
+class GoalRepositoryImpl @Inject constructor(
     private val goalDao: GoalDao
 ) : GoalRepository {
 

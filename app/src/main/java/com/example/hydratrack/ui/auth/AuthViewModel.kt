@@ -63,7 +63,7 @@ class AuthViewModel @Inject constructor(
 
         if (!isOlderThan18(birthDate)) {
             _authState.value =
-                AuthUiState.Error("You must be older than 18 years")
+                AuthUiState.Error("You must be older than 18 years old to create an account.")
             return
         }
 

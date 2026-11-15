@@ -4,8 +4,9 @@ import com.example.hydratrack.data.local.WaterIntakeDao
 import com.example.hydratrack.domain.model.WaterIntakeEntity
 import com.example.hydratrack.domain.repository.WaterIntakeRepository
 import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
-class WaterIntakeRepositoryImpl(
+class WaterIntakeRepositoryImpl @Inject constructor(
     private val waterIntakeDao: WaterIntakeDao
 ) : WaterIntakeRepository {
 
@@ -25,4 +26,3 @@ class WaterIntakeRepositoryImpl(
         waterIntakeDao.deleteAllWaterIntakes()
     }
 }
-

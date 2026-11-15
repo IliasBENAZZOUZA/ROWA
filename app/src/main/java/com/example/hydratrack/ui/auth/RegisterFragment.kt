@@ -116,22 +116,16 @@ class RegisterFragment : Fragment() {
 
         val today = Calendar.getInstance()
 
-        // تاريخ آخر مسموح به: قبل إكمال 18 سنة بيوم واحد
-        val maxDate = Calendar.getInstance().apply {
-            add(Calendar.YEAR, -18)
-            add(Calendar.DAY_OF_YEAR, -1)
-        }
-
         val initialDate = selectedBirthDate?.split("-")
 
         val year = initialDate?.getOrNull(0)?.toIntOrNull()
-            ?: maxDate.get(Calendar.YEAR)
+            ?: today.get(Calendar.YEAR)
 
         val month = initialDate?.getOrNull(1)?.toIntOrNull()?.minus(1)
-            ?: maxDate.get(Calendar.MONTH)
+            ?: today.get(Calendar.MONTH)
 
         val day = initialDate?.getOrNull(2)?.toIntOrNull()
-            ?: maxDate.get(Calendar.DAY_OF_MONTH)
+            ?: today.get(Calendar.DAY_OF_MONTH)
 
         val datePicker = DatePickerDialog(
             requireContext(),
@@ -165,7 +159,6 @@ class RegisterFragment : Fragment() {
             day
         )
 
-        datePicker.datePicker.maxDate = maxDate.timeInMillis
         datePicker.show()
     }
 
